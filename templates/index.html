@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Centinela Digital</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 body {
@@ -53,6 +56,7 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
+    gap: 10px;
 }
 
 input {
@@ -62,31 +66,18 @@ input {
     background: #fff0f5;
 }
 
-button {
+button, .boton {
     background: #9470d9;
     color: white;
     padding: 12px 18px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-}
-
-button:hover {
-    background: #7654b5;
-}
-
-.boton {
-    display: inline-block;
-    background: #9470d9;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 8px;
     text-decoration: none;
-    cursor: pointer;
+    display: inline-block;
 }
 
-.boton:hover {
+button:hover, .boton:hover {
     background: #7654b5;
 }
 
@@ -115,25 +106,17 @@ button:hover {
     border: 1px solid #e5c5dc;
     border-radius: 18px;
     margin-bottom: 15px;
-}
-
-.inferior .tarjeta {
     flex: 1;
 }
 
-.tarjeta img {
+#mapa {
+    height: 280px;
     width: 100%;
-    max-height: 230px;
-    object-fit: contain;
+    border-radius: 12px;
 }
 
-h1 {
-    font-size: 28px;
-}
-
-h2 {
-    font-size: 21px;
-}
+h1 { font-size: 28px; }
+h2 { font-size: 21px; }
 
 @media (max-width: 700px) {
     .menu {
@@ -156,7 +139,6 @@ h2 {
 
     .barra {
         flex-wrap: wrap;
-        gap: 10px;
     }
 }
 </style>
@@ -173,36 +155,31 @@ h2 {
     <p>MENÚ PRINCIPAL</p>
 
     <a href="{{ url_for('inicio') }}">⌂ Inicio</a>
-
     <a href="{{ url_for('pagina_reportes') }}">🗎 Reportes</a>
-
     <a href="{{ url_for('nosotros') }}">♧ Sobre nosotros</a>
-
     <a href="{{ url_for('contactos') }}">☏ Contacto</a>
 
 </div>
 
-
-<!-- CONTENIDO PRINCIPAL -->
+<!-- CONTENIDO -->
 <div class="contenido">
 
     <!-- BARRA SUPERIOR -->
-     <div class="barra">
+    <div class="barra">
 
         <input type="search" placeholder="Buscar orientación, reportes o ayuda">
 
         <div>
-            <button onclick="location.href='{{ url_for('iniciar_sesion') }}'" class="boton">
+            <button onclick="location.href='{{ url_for('iniciar_sesion') }}'">
                 Iniciar sesión
             </button>
 
-            <button onclick="location.href='{{ url_for('crear_cuenta') }}'" class="boton">
+            <button onclick="location.href='{{ url_for('crear_cuenta') }}'">
                 Crear cuenta
             </button>
         </div>
 
     </div>
-
 
     <!-- BIENVENIDA -->
     <div class="bienvenida">
@@ -224,42 +201,63 @@ h2 {
 
     </div>
 
+    <!-- TARJETAS -->
+    <div class="inferior">
 
-    <!-- TARJETAS INFERIORES -->
-<div class="inferior">
+        <div class="tarjeta">
 
-    <div class="tarjeta">
+            <h2>Da el primer paso.</h2>
 
-        <h2>Da el primer paso.</h2>
+            <h2>Estamos para escucharte.</h2>
 
-        <h2>Estamos para escucharte.</h2>
+            <p>
+                Comparte lo ocurrido con la información que conoces
+                y deseas proporcionar.
+            </p>
 
-        <p>
-            Comparte lo ocurrido con la información que conoces
-            y deseas proporcionar.
-        </p>
+            <a class="boton" href="{{ url_for('pagina_reportes') }}">
+                Realizar un reporte ➜
+            </a>
 
-        <a class="boton" href="{{ url_for('pagina_reportes') }}">
-            Realizar un reporte ➜
-        </a>
-         <a class="boton" href="{{ url_for('informacion') }}">
-            Mas informacion aqui! ➜
-        </a>
+            <a class="boton" href="{{ url_for('informacion') }}">
+                Más información ➜
+            </a>
 
-    </div>
+        </div>
 
-    <div class="tarjeta">
+        <!-- MAPA INTERACTIVO -->
+        <div class="tarjeta">
 
-        <h2>Conoce tu entorno</h2>
+            <h2>Conoce tu entorno</h2>
 
-        <p>Explora el mapa de reportes por zona.</p>
+            <p>Explora el mapa de Chimalhuacán.</p>
 
-        <input type="search" placeholder="Buscar colonia o ubicación">
+            <div id="mapa"></div>
 
-        <img src="{{ url_for('static', filename='mapaCD.jpeg') }}" alt="Mapa de reportes">
+            <small>
+                🛡 Mapa general de ubicación. No representa reportes reales.
+            </small>
 
-        <small>🛡 Ubicaciones ilustrativas. No se muestran datos personales.</small>
+        </div>
 
     </div>
 
 </div>
+
+<!-- LEAFLET -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+var mapa = L.map('mapa').setView([19.413, -98.95], 13);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(mapa);
+
+L.marker([19.413, -98.95]).addTo(mapa)
+    .bindPopup('Chimalhuacán, Estado de México')
+    .openPopup();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre nosotros | Centinela Digital</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e8e8fa;
+    margin: 0;
+    color: #373047;
+}
+
+.menu {
+    background: #e5e4f8;
+    width: 170px;
+    height: 100vh;
+    position: fixed;
+    padding: 15px;
+    border-right: 1px solid #d4c5e5;
+}
+
+.menu img {
+    width: 100%;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+.menu a {
+    display: block;
+    padding: 14px;
+    color: #655c75;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.menu a:hover {
+    background: #9870dc;
+    color: white;
+}
+
+.contenido {
+    margin-left: 200px;
+    padding: 20px 25px;
+}
+
+.bienvenida {
+    background: #d9bfd9;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.tarjeta {
+    background: #fff0f5;
+    padding: 22px;
+    border: 1px solid #e5c5dc;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.inferior {
+    display: flex;
+    gap: 20px;
+}
+
+.inferior .tarjeta {
+    flex: 1;
+}
+
+.boton {
+    display: inline-block;
+    background: #9470d9;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.boton:hover {
+    background: #7654b5;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 21px; }
+
+@media (max-width: 700px) {
+    .menu {
+        width: 110px;
+        padding: 8px;
+    }
+
+    .contenido {
+        margin-left: 125px;
+        padding: 10px;
+    }
+
+    .inferior {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU PRINCIPAL -->
+<div class="menu">
+
+    <img src="{{ url_for('static', filename='image.png') }}" alt="Logotipo">
+
+    <h3>Centinela Digital</h3>
+    <p>MENÚ PRINCIPAL</p>
+
+    <a href="{{ url_for('inicio') }}">⌂ Inicio</a>
+    <a href="{{ url_for('pagina_reportes') }}">🗎 Reportes</a>
+    <a href="{{ url_for('nosotros') }}">♧ Sobre nosotros</a>
+    <a href="{{ url_for('contactos') }}">☏ Contacto</a>
+
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+    <div class="bienvenida">
+        <p>── CONOCE NUESTRO PROYECTO</p>
+        <h1>Sobre nosotros</h1>
+
+        <p>
+            Centinela Digital es un proyecto enfocado en la detección,
+            prevención y canalización de situaciones de violencia
+            comunitaria en Chimalhuacán, Estado de México.
+        </p>
+    </div>
+
+    <div class="tarjeta">
+        <h2>🎯 Nuestra misión</h2>
+
+        <p>
+            Proporcionar un espacio digital donde las personas puedan
+            encontrar orientación, conocer instituciones de apoyo
+            y recibir información para prevenir situaciones de violencia.
+        </p>
+    </div>
+
+    <div class="tarjeta">
+        <h2>🌎 Nuestra visión</h2>
+
+        <p>
+            Contribuir a una comunidad más segura, informada y participativa,
+            promoviendo la prevención de la violencia y el acceso a servicios
+            de ayuda.
+        </p>
+    </div>
+
+    <div class="inferior">
+
+        <div class="tarjeta">
+            <h2>🛡 Nuestros objetivos</h2>
+
+            <p>• Promover la prevención de la violencia.</p>
+            <p>• Facilitar el acceso a instituciones de apoyo.</p>
+            <p>• Orientar a personas que necesitan ayuda.</p>
+            <p>• Dar seguimiento y canalizar situaciones.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h2>💜 Nuestros valores</h2>
+
+            <p>• Respeto y empatía.</p>
+            <p>• Confidencialidad.</p>
+            <p>• Responsabilidad.</p>
+            <p>• Solidaridad.</p>
+            <p>• Compromiso comunitario.</p>
+        </div>
+
+    </div>
+
+    <div class="tarjeta">
+        <h2>🤝 Nuestro compromiso</h2>
+
+        <p>
+            Buscamos ofrecer información clara y accesible, respetando
+            la privacidad de las personas y promoviendo una atención
+            responsable ante situaciones de violencia.
+        </p>
+
+        <a class="boton" href="{{ url_for('contactos') }}">
+            Conoce los contactos de ayuda ➜
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

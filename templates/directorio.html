@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Directorio | Centinela Digital</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #e8e8fa;
+    margin: 0;
+    color: #373047;
+}
+
+.menu {
+    background: #e5e4f8;
+    width: 170px;
+    height: 100vh;
+    position: fixed;
+    padding: 20px;
+}
+
+.menu a {
+    display: block;
+    padding: 12px;
+    color: #373047;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background: #c9c5e8;
+}
+
+.contenido {
+    margin-left: 220px;
+    padding: 30px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+h2 {
+    color: #66558c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+    <h3>Centinela Digital</h3>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    <a href="{{ url_for('registro_reportes') }}">Registro de reportes</a>
+    <a href="{{ url_for('consulta_reportes') }}">Consulta de reportes</a>
+    <a href="{{ url_for('canalizacion') }}">Canalización</a>
+    <a href="{{ url_for('estadisticas') }}">Estadísticas</a>
+    <a href="{{ url_for('directorio') }}">Directorio</a>
+</div>
+
+<div class="contenido">
+    <h2>Directorio de instituciones</h2>
+    <p>Consulta instituciones que brindan atención y orientación.</p>
+
+    <div class="tarjeta">
+        <h3>Instituciones de seguridad</h3>
+        <p>Atención y orientación ante situaciones de riesgo comunitario.</p>
+        <p>Contacto: Consultar directorio oficial de seguridad local.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Instituciones de apoyo psicológico</h3>
+        <p>Orientación y acompañamiento emocional.</p>
+        <p>Contacto: Consultar centros de atención de tu localidad.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Instituciones de asistencia social</h3>
+        <p>Apoyo y orientación para personas y familias.</p>
+        <p>Contacto: Consultar oficinas de asistencia social locales.</p>
+    </div>
+</div>
+
+</body>
+</html>

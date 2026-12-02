@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Canalización de casos</title>
+    <style>
+        body { font-family: Arial; 
+            background: #e8e8fa; 
+            color: #373047; 
+            padding: 25px; 
+        }
+        .contenedor { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            max-width: 850px; 
+            margin: auto; 
+        }
+        input, select { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 8px 0;
+            box-sizing: border-box; 
+        }
+        button { 
+            background: #62558a; 
+            color: white; 
+            padding: 10px 18px; 
+            border: 0; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+        }
+        th, td { 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            text-align: left; 
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Canalización de casos</h1>
+
+    <form method="POST">
+        <input name="categoria" placeholder="Categoría del caso" required>
+        <input name="municipio" placeholder="Municipio">
+
+        <select name="institucion_id">
+            <option value="">Seleccionar institución</option>
+            {% for i in instituciones %}
+            <option value="{{ i.id }}">{{ i.nombre }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Canalizar caso</button>
+    </form>
+
+    <h2>Casos registrados</h2>
+    <table>
+        <tr>
+            <th>Categoría</th>
+            <th>Municipio</th>
+            <th>Estado</th>
+            <th>Institución</th>
+        </tr>
+        {% for c in casos %}
+        <tr>
+            <td>{{ c.categoria }}</td>
+            <td>{{ c.municipio }}</td>
+            <td>{{ c.estado }}</td>
+            <td>{{ c.institucion or 'Sin asignar' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('inicio') }}">Volver al inicio</a>
+</div>
+</body>
+</html>

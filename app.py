@@ -44,6 +44,7 @@ def iniciar_sesion():
 
             if usuario and check_password_hash(usuario['password'], password):
                 session['usuario'] = usuario['nombre']
+                session['rol'] = usuario['rol']
                 flash('Bienvenido a Centinela Digital.', 'success')
                 return redirect(url_for('inicio'))
 
@@ -80,6 +81,30 @@ def contactos():
 @app.route('/informacion')
 def informacion():
     return render_template('informacion.html')
+
+@app.route('/estadisticas')
+def estadisticas():
+    return render_template('estadisticas.html')
+
+@app.route('/directorio')
+def directorio():
+    return render_template('directorio.html')
+
+@app.route('/administracion')
+def administracion():
+    return render_template('administracion.html')
+
+@app.route('/notificaciones')
+def notificaciones():
+    return render_template('notificaciones.html')
+
+@app.route('/ayuda')
+def ayuda():
+    return render_template('ayuda.html')
+
+@app.route('/nosotros')
+def nosotros():
+    return render_template('nosotros.html')
 
 
 # REGISTRAR USUARIOS
@@ -218,6 +243,71 @@ def api_reportes():
             conexion.close()
 
 
+# ADMINISTRACION DE INSTITUCIONES
+@app.route('/instituciones', methods=['GET', 'POST'])
+def instituciones():
+    if session.get('rol') != 'admin':
+        return redirect(url_for('iniciar_sesion'))
+
+    conexion = obtener_conexion()
+    cursor = conexion.cursor(dictionary=True)
+
+    if request.method == 'POST':
+        datos = request.form
+        cursor.execute("""
+            INSERT INTO instituciones
+            (nombre, direccion, telefono, servicio, latitud, longitud)
+            VALUES (%s,%s,%s,%s,%s,%s)
+        """, (datos['nombre'], datos['direccion'],
+              datos['telefono'], datos['servicio'],
+              datos['latitud'] or None, datos['longitud'] or None))
+        conexion.commit()
+
+    cursor.execute("SELECT * FROM instituciones")
+    lista = cursor.fetchall()
+    cursor.close()
+    conexion.close()
+
+    return render_template('instituciones.html', instituciones=lista)
+
+# CANALIZACION DE CASOS
+@app.route('/canalizacion', methods=['GET', 'POST'])
+def canalizacion():
+    if 'usuario' not in session:
+        return redirect(url_for('iniciar_sesion'))
+
+    conexion = obtener_conexion()
+    cursor = conexion.cursor(dictionary=True)
+
+    if request.method == 'POST':
+        datos = request.form
+        cursor.execute("""
+            INSERT INTO casos (categoria, municipio, estado, institucion_id)
+            VALUES (%s, %s, 'Canalizado', %s)
+        """, (datos['categoria'], datos['municipio'],
+              datos['institucion_id'] or None))
+        conexion.commit()
+
+    cursor.execute("SELECT * FROM instituciones")
+    instituciones = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT casos.*, instituciones.nombre AS institucion
+        FROM casos
+        LEFT JOIN instituciones ON casos.institucion_id = instituciones.id
+        ORDER BY casos.fecha DESC
+    """)
+    casos = cursor.fetchall()
+
+    cursor.close()
+    conexion.close()
+
+    return render_template('canalizacion.html',
+                           instituciones=instituciones, casos=casos)
+
+
+
 # EJECUTAR APLICACION
 if __name__ == '__main__':
     app.run(debug=True)
+
