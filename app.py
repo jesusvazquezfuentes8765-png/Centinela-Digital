@@ -102,6 +102,11 @@ def notificaciones():
 def ayuda():
     return render_template('ayuda.html')
 
+@app.route('/Violentometro')
+def violentometro():
+    return render_template('violentometro.html')
+
+
 # REGISTRAR USUARIOS
 @app.route('/register', methods=['POST'])
 def register():
