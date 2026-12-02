@@ -102,11 +102,6 @@ def notificaciones():
 def ayuda():
     return render_template('ayuda.html')
 
-@app.route('/nosotros')
-def nosotros():
-    return render_template('nosotros.html')
-
-
 # REGISTRAR USUARIOS
 @app.route('/register', methods=['POST'])
 def register():
