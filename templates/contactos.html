@@ -186,14 +186,6 @@ h2 {
 <!-- CONTENIDO PRINCIPAL -->
 <div class="contenido">
 
-    <!-- BARRA SUPERIOR -->
-     <div class="barra">
-
-        <input type="search" placeholder="Buscar orientación, reportes o ayuda">
-
-    </div>
-
-
     <!-- BIENVENIDA -->
     <div class="bienvenida">
 
@@ -236,10 +228,13 @@ h2 {
     </div>
     <div class="tarjeta">
         <h2>¿Quieres saber qué nivel de violencia estás viviendo?</h2>
-         <p><b>Consulta nuestro Violentómetro aquí:</b></p>
+         <p><b>Conocelo con nuestro Violentometro:</b></p>
 
         <a class="boton" href="{{ url_for('violentometro') }}">
                 Violentometro ➜
             </a>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='violentometro.jpeg') }}" alt="violentometro">
     </div>
 </div>
