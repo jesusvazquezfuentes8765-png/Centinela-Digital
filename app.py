@@ -102,7 +102,7 @@ def notificaciones():
 def ayuda():
     return render_template('ayuda.html')
 
-@app.route('/Violentometro')
+@app.route('/violentometro')
 def violentometro():
     return render_template('violentometro.html')
 
