@@ -53,6 +53,23 @@ body {
     margin-left: 210px;
     padding: 25px;
 }
+/* IMAGEN DE INFOGRAFÍA */
+.contenedor-imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px 0;
+    padding: 15px;
+}
+
+.contenedor-imagen img {
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px #00000015;
+}
 
 /* BARRA */
 .barra {
@@ -140,6 +157,55 @@ button:hover {
     padding: 20px;
     color: #776b85;
 }
+/* DISTRIBUCIÓN DE INFORMACIÓN */
+.seccion-informacion {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+/* INFOGRAFÍA */
+.contenedor-imagen {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: white;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid #e5c5dc;
+}
+
+.contenedor-imagen img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* TARJETAS DERECHAS */
+.columna-tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.columna-tarjetas .tarjeta {
+    width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .seccion-informacion {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-imagen img {
+        max-width: 350px;
+    }
+}
 
 /* CELULARES */
 @media (max-width: 700px) {
@@ -201,14 +267,6 @@ button:hover {
 <!-- CONTENIDO -->
 <div class="contenido">
 
-    <!-- BARRA SUPERIOR -->
-    <div class="barra">
-
-        <input type="search"
-        placeholder="Buscar orientación, reportes o ayuda">
-
-    </div>
-
     <!-- BIENVENIDA -->
     <div class="bienvenida">
 
@@ -223,51 +281,19 @@ button:hover {
         </p>
 
     </div>
+<!-- INFORMACIÓN EN DOS COLUMNAS -->
+<div class="seccion-informacion">
 
-    <!-- PRIMERAS TARJETAS -->
-    <div class="inferior">
+    <!-- COLUMNA IZQUIERDA: INFOGRAFÍA -->
+    <div class="contenedor-imagen">
 
-        <div class="tarjeta destacado">
-
-            <h2>¿Qué es la violencia?</h2>
-
-            <p>
-                La violencia es el uso intencional de la fuerza
-                o del poder contra una persona, un grupo o una
-                comunidad, que puede provocar daños físicos,
-                psicológicos o sociales.
-            </p>
-
-            <p>
-                Puede manifestarse mediante agresiones físicas,
-                amenazas, intimidación, discriminación,
-                hostigamiento o violencia verbal.
-            </p>
-
-        </div>
-
-        <div class="tarjeta destacado">
-
-            <h2>¿Qué es el estrés crónico?</h2>
-
-            <p>
-                Es una respuesta prolongada del cuerpo y la mente
-                ante situaciones de presión o preocupación que
-                se mantienen durante un periodo extenso.
-            </p>
-
-            <p>
-                La exposición constante a situaciones de violencia
-                puede afectar el bienestar emocional, la concentración
-                y la vida cotidiana de las personas.
-            </p>
-
-        </div>
+        <img src="{{ url_for('static', filename='infografia.jpeg') }}"
+             alt="Infografía sobre violencia comunitaria">
 
     </div>
 
-    <!-- SEGUNDAS TARJETAS -->
-    <div class="inferior">
+    <!-- COLUMNA DERECHA: TARJETAS -->
+    <div class="columna-tarjetas">
 
         <div class="tarjeta">
 
@@ -279,9 +305,7 @@ button:hover {
                 seguros dentro de las comunidades.
             </p>
 
-            <p>
-                Algunas acciones importantes son:
-            </p>
+            <p>Algunas acciones importantes son:</p>
 
             <ul>
                 <li>Promover el respeto y la convivencia.</li>
@@ -315,26 +339,22 @@ button:hover {
             </p>
 
         </div>
+        <div class="tarjeta">
 
-    </div>
+            <h2>Nuestro compromiso</h2>
 
-    <!-- OBJETIVO -->
-    <div class="tarjeta">
-
-        <h2>Nuestro compromiso</h2>
-
-        <p>
+            <p>
             En Centinela Digital buscamos facilitar la detección,
             el registro, la atención y el seguimiento de situaciones
             de violencia comunitaria, promoviendo una cultura de
             prevención, orientación y apoyo.
         </p>
 
+        </div>
+
     </div>
 
-    <div class="pie">
-        <p>Centinela Digital | Información y prevención comunitaria</p>
-    </div>
+</div>
 
 </div>
 
